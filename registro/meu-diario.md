@@ -24,6 +24,32 @@ Tempo de leitura: ___ · Como li (ordem dos arquivos):
 
 Depois de conferir: o que me surpreendeu?
 Eu ter compreendido essa parte do projeto sem as regras terem sido explicadas.
+## Rodada da skill `ensinar` (02/12/2026)
+
+Registrado pelo agente, a meu pedido, com as minhas respostas copiadas do chat. Skill na
+versão reescrita por mim (commit `c9c953d`); conferência escrita antes das perguntas
+(`registro/ensinar-conferir.py`, commit `06b2b5b`). Sem mirar na manutenção 1, que eu
+ainda não abri. Respondi sem executar, podendo consultar o código.
+
+Início 02:10 · fim 02:41 · total 31 min (limite de 30; a última justificativa chegou às
+02:41). Perguntas feitas: 3 de 5; a 4 e a 5 ficaram de fora pelo limite de tempo.
+
+| # | Pergunta | Resposta | Confiança | Justificativa da confiança | Acertou? | Explicação de por que acertou | Trecho | Tempo | O que aprendi que não sabia |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Nome digitado "  Ana   Maria  ": como fica gravado? | "Ana Maria", sem espaços extras | 80 | `" ".join(nome.split())` remove os espaços das extremidades | Sim | Primeiro explicou só as pontas; a pedido, completou: split quebra por qualquer sequência de espaços e join junta com um espaço só | `servico.py:78` | 02:10 a 02:27 | Nada, já sabia |
+| 2 | At1 com 1 vaga; Beto manda `[At1, At1]`: fica inscrito? quantas? | Inscrito, em 1 | 95 | "Processamento sequencial: a primeira At1 ocupa a vaga" | Sim (resposta); justificativa errada | Citou `list(dict.fromkeys(...))`, linha que não existe; depois disse que chutou a linha. O mecanismo real é `ids = set(ids)` | `servico.py:84` | 02:27 a 02:38 | `ids = set(ids)` |
+| 3 | Vagas digitadas como "2.5": o que acontece? | Atividade não é criada; vagas tratadas como inteiro | 78 | "Coerente com a validação de vagas como inteiro" | Sim | `int("2.5")` lança ValueError ("algo como vagas = int(vagas)"), sem citar a linha exata | `servico.py:46-48` | 02:38 a 02:41 | Nada |
+
+**Encerramento (agente, pela seção "Encerramento" da skill):**
+- Confiança e acerto: 3 de 3 respostas certas, com confiança entre 78 e 95. A mais alta
+  (95) foi justamente a de justificativa errada.
+- Compreensão nas justificativas: 1 completa depois de um pedido (a 1), 1 errada com
+  linha inventada (a 2), 1 com o mecanismo certo e a linha aproximada (a 3).
+- Python que ainda dificulta: `set` (o que faz e que não guarda ordem) e onde as
+  conversões e validações ficam em `criar_atividade`.
+- Regras pouco claras: nenhuma apareceu nestas 3 perguntas; todas eram de Python.
+- Para a manutenção 1: não registrado (a rodada não mirou nela).
+
 ## Manutenção 1
 
 Previsão antes de ler o pedido: ___ · Previsão depois de ler: ___ · Tempo real: ___
