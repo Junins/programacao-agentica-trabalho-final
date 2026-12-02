@@ -178,4 +178,4 @@ registrar o que acontecer.
 | qui 03/12 | relato, artigo, roteiro e ensaio |
 | sex 04/12 | apresentação |
 
-**Li e assumo este ajuste:** _nome e data_
+**Li e assumo este ajuste:** Junins, 02/12/2026
