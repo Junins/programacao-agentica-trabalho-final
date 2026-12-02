@@ -4,7 +4,7 @@ Só eu escrevo aqui. Um commit por anotação; previsão sempre antes da etapa.
 
 ## Antes de tudo
 
-- Data e hora: 01h29
+- Data e hora: 01h29, 02/12/2026
 - Assumo a pergunta e a hipótese da proposta? O que mudei e por quê: Assumo a pergunta e a hipótese revista em 26/11/2026, assim como o ajuste de 27/11/2026. Em 01/12/2026, decidi cortar a segunda manutenção e reduzir a quantidade de skills utilizadas.
 - Teto de gasto: o valor de uma mensalidade da assinatura Claude Pro, sem nenhum gasto além dela (sem API paga e sem uso extra). Definido em 26/11/2026 (registrado pelo agente a meu pedido).
 - Gasto até aqui (`R$ 110,00`), inclusive a sessão do agente de 25/11:
@@ -23,7 +23,7 @@ Tempo de leitura: ___ · Como li (ordem dos arquivos):
 | 6 | Beto não consegue nenhuma das duas inscrições, pois a operação é integral. | 75 | Sim | |
 
 Depois de conferir: o que me surpreendeu?
-Eu ter compreendido essa parte do projeto sem ela ter sido feita por mim ou ter sido explicada.
+Eu ter compreendido essa parte do projeto sem as regras terem sido explicadas.
 ## Manutenção 1
 
 Previsão antes de ler o pedido: ___ · Previsão depois de ler: ___ · Tempo real: ___
