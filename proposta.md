@@ -154,3 +154,28 @@ registrar o que acontecer.
 
 **Combinado com o professor:** sem conversa à parte; vale a orientação dele por mensagem, repassada em 26/11/2026 (diário do agente, etapa 10). Pendências descartadas em 27/11/2026 a pedido da pessoa. ·
 **Li e assumo este ajuste:** Junins, 27/11/2026 (pedido feito por mim ao agente, que registrou)
+
+---
+
+## Ajuste de 01/12/2026: corte por prazo (decidido por mim, redigido pelo agente)
+
+**Motivo.** Um imprevisto me impediu de trabalhar de 28/11 a 01/12; nada foi medido até
+01/12 às 23h. Faltam três dias para a apresentação.
+
+- **Manutenção 2 cortada**, como a proposta de 25/11 já previa. O item 4 da hipótese
+  fica sem resposta. `experimento/manutencao-2.md` não será aberto.
+- **Skills:** reescrevo só `ensinar` (a do item 5). As outras ficam como rascunho do
+  agente, declarado como tal.
+- **Uso em `produto/`:** só `ensinar` e `preparar-mudanca`. `mapear`, `explicar-fluxo` e
+  `decisoes-implicitas` não serão usadas; `registro/decisoes-do-agente.md` será lido
+  depois de `ensinar`.
+- A hipótese (itens 1, 2, 3 e 5) não muda.
+
+| Quando | O quê |
+|---|---|
+| ter 01/12, à noite | rodada A sem IA e conferência |
+| qua 02/12 | reescrever `ensinar`; usar `ensinar` e `preparar-mudanca`; ler as decisões; manutenção 1 sem agente (até 3 h); rodada B |
+| qui 03/12 | relato, artigo, roteiro e ensaio |
+| sex 04/12 | apresentação |
+
+**Li e assumo este ajuste:** _nome e data_

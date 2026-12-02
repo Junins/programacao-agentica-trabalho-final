@@ -162,3 +162,12 @@ Gasto: não é visível para o agente; a pessoa deve anotar o valor mostrado por
 - Na página da primeira entrega, troquei as 8 perguntas por uma nota de descarte; onde
   não houver orientação, vale o enunciado. Plano do README trocado pela sequência das
   skills. Rodada A: hoje, mais tarde, sem IA.
+
+## Etapa 12: replanejamento por prazo (01/12/2026, 23h)
+
+- A pessoa informou um imprevisto: nada feito de 28/11 a 01/12. Nenhum commit dela até
+  agora; rodada A, manutenções e rodada B não começaram.
+- Decisões dela, por escolha entre opções que eu propus: cortar a manutenção 2;
+  reescrever só `ensinar`; usar só `ensinar` e `preparar-mudanca`; rodada A hoje à noite.
+- Registrei o ajuste em `proposta.md` (assinatura em branco) e o plano no README. Avisei
+  que não posso adiantar rodada A, manutenção 1, rodada B nem o diário dela.
