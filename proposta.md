@@ -179,3 +179,20 @@ registrar o que acontecer.
 | sex 04/12 | apresentação |
 
 **Li e assumo este ajuste:** Junins, 02/12/2026
+
+---
+
+## Ajuste de 04/12/2026: apresentação antes da manutenção 1 (decidido por mim, redigido pelo agente)
+
+**Motivo.** Nada foi feito entre 02/12 às 02:41 e 04/12 às 02:07. A apresentação é em
+04/12, entre 08:00 e 11:59; o último commit vale até 07/12 de manhã (enunciado).
+
+- Antes da apresentação: rodada B, sem IA (agora antes da manutenção 1, não depois);
+  depois, leitura de `registro/decisoes-do-agente.md`; roteiro e ensaio.
+- A apresentação mostra o que existe: rodada A, rodada da skill `ensinar` e rodada B.
+- Depois da apresentação, até 07/12: `preparar-mudanca`, manutenção 1 sem agente
+  (previsão anotada antes de abrir o pedido), relato e artigo.
+- Consequência: a rodada B deixa de medir "depois das manutenções" e passa a medir
+  "depois da skill `ensinar`, antes da manutenção".
+
+**Li e assumo este ajuste:** _nome e data_

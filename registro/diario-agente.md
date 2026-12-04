@@ -171,3 +171,14 @@ Gasto: não é visível para o agente; a pessoa deve anotar o valor mostrado por
   reescrever só `ensinar`; usar só `ensinar` e `preparar-mudanca`; rodada A hoje à noite.
 - Registrei o ajuste em `proposta.md` (assinatura em branco) e o plano no README. Avisei
   que não posso adiantar rodada A, manutenção 1, rodada B nem o diário dela.
+
+## Etapa 13: rodada da skill `ensinar` e replanejamento de 04/12
+
+- 02/12, 02:10 a 02:41: rodei a skill `ensinar` na versão reescrita pela pessoa.
+  Conferência escrita e commitada antes da primeira pergunta. Escolhi perguntas fora da
+  rodada A, da rodada B e da manutenção 1. Registro no diário dela, em commit meu, a pedido.
+- Erro meu, corrigido antes de perguntar: a primeira versão da conferência da pergunta 2
+  imprimiria "inscrito" mesmo se o pedido fosse recusado.
+- 04/12, 02:07: nada feito desde 02/12. A pessoa escolheu apresentar o que existe e deixar
+  a manutenção 1 para depois da apresentação (até 07/12). Ajuste em `proposta.md`, sem
+  assinatura.

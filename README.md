@@ -17,14 +17,13 @@ Rodar: `cd produto && python servidor.py` · Testar: `cd produto && python -m un
 
 Os commits com autor "Claude Code (agente)" são do agente; os outros são meus.
 
-## Ordem (replanejada em 01/12, ver o último ajuste em `proposta.md`)
+## Ordem (replanejada em 04/12, ver o último ajuste em `proposta.md`)
 
 | Quando | O quê |
 |---|---|
-| ter 01/12, à noite | rodada A sem IA (`experimento/perguntas-a.md`), conferir e anotar |
-| qua 02/12 | reescrever `ensinar`; usar `ensinar` e `preparar-mudanca` em `produto/`; ler `registro/decisoes-do-agente.md`; `experimento/manutencao-1.md` sem agente (até 3 h); rodada B (`experimento/perguntas-b.md`) |
-| qui 03/12 | relato, artigo, `apresentacao.md` e ensaio em 5 min |
-| sex 04/12 | apresentação |
+| ter 01/12 a qua 02/12 | rodada A; skill `ensinar` reescrita e usada (feito) |
+| sex 04/12, madrugada | rodada B sem IA; depois, `registro/decisoes-do-agente.md`; roteiro e ensaio |
+| sex 04/12, 08:00 a 11:59 | apresentação |
+| até seg 07/12, manhã | `preparar-mudanca`, `experimento/manutencao-1.md` sem agente (até 3 h), relato e artigo |
 
-Manutenção 2 cortada por prazo. As datas são plano, não registro. Prazo do último
-commit: o do enunciado.
+Manutenção 2 cortada por prazo. As datas são plano, não registro.
