@@ -11,7 +11,7 @@ Só eu escrevo aqui. Um commit por anotação; previsão sempre antes da etapa.
 
 ## Rodada A
 
-Tempo de leitura: ___ · Como li (ordem dos arquivos):
+Tempo de leitura: 30 minutos · Como li (ordem dos arquivos):
 
 | # | Minha resposta | Confiança (0–100) | Acertei? | Se errei, por quê: Python, SQL/HTTP ou regra |
 |---|---|---|---|---|
@@ -71,11 +71,11 @@ Previsão antes de ler: ___ · Depois de ler: ___ · Tempo real: ___
 
 | # | Minha resposta | Confiança (0–100) | Acertei? | Se errei, por quê: Python, SQL/HTTP ou regra |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 | | | | |
+| 1 | Sem senha deve redirecionar/negar. | 50 | | |
+| 2 | Funciona. | 95 | | |
+| 3 | Não muda. | 95 | | |
+| 4 | Sim, recebe certificado de 4 horas. | 95 | | |
+| 5 | Deve dar erro de conflito. | 95 | | |
+| 6 | O sistema não permite registrar presença de quem não se inscreveu. | 95 | | |
 
 ## Checkpoints e perguntas da turma
