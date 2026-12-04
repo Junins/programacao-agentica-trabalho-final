@@ -1,7 +1,7 @@
 # Roteiro da apresentação (5 min, sexta 04/12/2026)
 
 Rascunho do agente, 04/12 às 02h, a meu pedido, a partir do registro (diário meu,
-diário do agente, commits). Os trechos **[meu]** são meus: escrevo com as minhas palavras.
+diário do agente, commits). As partes pessoais eu falo na hora.
 Números conferidos no repositório; se eu mudar algum, confiro de novo.
 
 ## 1. Pergunta e o que mudou no caminho (0:45)
@@ -25,7 +25,7 @@ Números conferidos no repositório; se eu mudar algum, confiro de novo.
 | Diário do agente e lista de decisões | previsão antes e resultado depois; 13 decisões que ninguém pediu |
 
 Cinco skills rascunhadas pelo agente no formato do voicebox; reescrevi e usei só `ensinar`
-por prazo. [meu: uma frase sobre por que escolhi essa]
+por prazo.
 
 ## 3. O que os números mostram (1:45)
 
@@ -33,11 +33,11 @@ por prazo. [meu: uma frase sobre por que escolhi essa]
 |---|---|---|
 | Rodada A (antes de tudo) | 6 de 6 | 75 em todas |
 | Skill `ensinar` (3 perguntas, 31 min) | 3 de 3 respostas; justificativas: 1 completa só depois de pedida, 1 errada (linha chutada), 1 aproximada | 80, 95, 78 |
-| Rodada B (depois de `ensinar`) | 5 certas e 1 parcial, de 6 (leitura do agente; confirmar com o meu diário) | 95 em cinco; **50** na parcial |
+| Rodada B (depois de `ensinar`) | 5 certas e 1 parcial, de 6 | 95 em cinco; **50** na parcial |
 
 - **Item 1:** as respostas certas vieram mesmo com o Python fraco; o único erro
   (rodada B, pergunta 1) foi uma regra do agente: a coordenação confere só a senha e
-  aceita qualquer usuário (decisão 12). [meu: se sustentou ou não]
+  aceita qualquer usuário (decisão 12).
 - **Item 2:** na rodada A a confiança foi igual em tudo; na B, a mais baixa caiu na
   pergunta mais fraca. Mas na `ensinar` a confiança mais alta (95) foi na justificativa
   errada. Confiança acompanhou o **resultado**, não o **entendimento**.
@@ -46,7 +46,7 @@ por prazo. [meu: uma frase sobre por que escolhi essa]
 
 ## 4. O que eu não esperava (0:45)
 
-[meu]
+Falado na hora.
 
 ## 5. Limites e o que falta (0:45)
 
@@ -55,7 +55,6 @@ por prazo. [meu: uma frase sobre por que escolhi essa]
 - Perguntas, código e conferência são do mesmo agente. Uma pessoa, poucas perguntas.
 - A manutenção 1 (fazer coisa nova, sem agente) é depois desta apresentação, até 07/12;
   a manutenção 2 foi cortada. Os itens 3 e 4 da hipótese ainda não têm resposta.
-- [meu: recado para quem for começar, uma frase]
 
 ## Perguntas que o professor pode fazer (treinar sem agente)
 
