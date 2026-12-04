@@ -17,4 +17,4 @@
 12. A coordenação é uma senha só; o nome de usuário é ignorado.
 13. Existe um único evento por banco.
 
-Revelaram total ou parcialmente: 1, 2, 4, 5, 6, 9 e 11; nenhuma pegou: 3, 7, 8, 10, 12 e 13.
+Revelaram total ou parcialmente: 1, 2, 3, 4, 5, 6, 7, 8 (só a parte "depois de encerrar"; "encerrar não tem volta" não foi testada), 9, 11 e 12; nenhuma pegou: 10 e 13.
