@@ -71,11 +71,11 @@ Previsão antes de ler: ___ · Depois de ler: ___ · Tempo real: ___
 
 | # | Minha resposta | Confiança (0–100) | Acertei? | Se errei, por quê: Python, SQL/HTTP ou regra |
 |---|---|---|---|---|
-| 1 | Sem senha deve redirecionar/negar. | 50 | | |
-| 2 | Funciona. | 95 | | |
-| 3 | Não muda. | 95 | | |
-| 4 | Sim, recebe certificado de 4 horas. | 95 | | |
-| 5 | Deve dar erro de conflito. | 95 | | |
-| 6 | O sistema não permite registrar presença de quem não se inscreveu. | 95 | | |
+| 1 | Sem senha deve redirecionar/negar. | 50 | Parcial | |
+| 2 | Funciona. | 95 | Sim | |
+| 3 | Não muda. | 95 | Sim | |
+| 4 | Sim, recebe certificado de 4 horas. | 95 | Sim | |
+| 5 | Deve dar erro de conflito. | 95 | Sim | |
+| 6 | O sistema não permite registrar presença de quem não se inscreveu. | 95 | Sim | |
 
 ## Checkpoints e perguntas da turma
