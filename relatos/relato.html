@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relato individual</title>
+<style>
+/* Medidas do modelo de artigos da SBC: A4, margens 3,5/2,5/3/3 cm, Times 12 */
+@page{size:A4;margin:3.5cm 3cm 2.5cm 3cm}
+body{font:12pt/1.15 "Times New Roman",Times,serif;text-align:justify;margin:0}
+h1{font-size:16pt;text-align:center;margin:12pt 0}
+.autor,.inst{text-indent:0!important}.autor{text-align:center;font-weight:bold;margin:12pt 0 0}.inst{text-align:center;margin:12pt 0 6pt}
+h2{font-size:13pt;text-align:left;margin:12pt 0 0;break-after:avoid}h3{font-size:12pt;text-align:left;margin:10pt 0 0;break-after:avoid}
+p{margin:6pt 0 0;text-indent:1.27cm}h2+p,h3+p,table+p{text-indent:0}
+table{border-collapse:collapse;margin:4pt auto 6pt;font-size:10.5pt;break-inside:avoid}td,th{border:.5pt solid #000;padding:2pt 5pt;text-align:left;vertical-align:top}
+.leg{font:bold 10pt Helvetica,Arial,sans-serif;text-align:center;text-indent:0;margin-top:8pt;break-after:avoid}
+code{font:10.5pt "Courier New",monospace}
+</style></head><body>
+<h1>Relato individual<br>Acertar não é entender</h1>
+<p class="autor">Francisco Ferreira da Silva Junior</p>
+<p class="inst">Programação Agêntica – IFSul, Campus Passo Fundo</p>
+
+<h2>1. De onde parti</h2>
+<p>Comecei sabendo pouco de Python e bastante de SQL e HTTP. Já tinha usado agentes para programar e, na maioria das vezes, lia o código que eles escreviam. Já tinha mantido código de outra pessoa, e as minhas estimativas de prazo não erraram. Registrei isso antes de qualquer medição (diário do agente, etapa 9).</p>
+<p>O meu pedido ao agente foi uma frase: “Faça o trabalho. Ele pode ser feito individualmente.”. Ele escolheu o cenário, a pergunta e a primeira hipótese, e construiu o sistema. Aceitei a pergunta, mas revi a hipótese em 26/11, porque a parte sobre prazo contrariava a minha experiência e o porquê não era meu. Em 27/11 acrescentei o item sobre as skills, depois da orientação do professor. O que é meu no repositório são as respostas e confianças das rodadas, a reescrita da skill <code>ensinar</code>, a avaliação dos acertos e as decisões de plano; o código, as perguntas, as conferências e a lista de decisões são do agente. Os commits mostram a separação.</p>
+
+<h2>2. O que vivi</h2>
+<h3>2.1. Rodada A</h3>
+<p>Li o código por 30 minutos e respondi às seis perguntas sem executar, com confiança 75 em todas. Acertei as seis. Escrevi as respostas em outro arquivo, fora do repositório, e só as transcrevi para o diário depois de rodar a conferência; por isso o registro mostra o diário salvo depois do resultado, e essa rodada vale como evidência fraca. O que anotei como surpresa foi ter compreendido aquela parte do projeto sem as regras terem sido explicadas.</p>
+<h3>2.2. A skill <code>ensinar</code></h3>
+<p>O agente rascunhou cinco skills; por prazo, reescrevi só a <code>ensinar</code>. Mudei três coisas: não repetir o que a rodada A já tinha perguntado, pedir justificativa e o trecho do código também quando eu acerto, e limitar a 5 perguntas ou 30 minutos. Na rodada, em 31 minutos, respondi a 3 perguntas e acertei as 3. Na primeira, expliquei só metade do mecanismo e completei quando a skill pediu. Na segunda, acertei a resposta com confiança 95, mas a justificativa estava errada e a linha que citei não existe: eu a chutei. Na terceira, acertei o mecanismo e aproximei a linha. O que aprendi de novo foi <code>ids = set(ids)</code>.</p>
+<h3>2.3. Rodada B e as decisões</h3>
+<p>Respondi às seis perguntas da rodada B e fiz o commit antes de conferir. Acertei cinco; a primeira foi parcial: respondi o que acontece sem senha, mas não o que acontece com a senha certa e um usuário inventado. O sistema aceita, porque ignora o usuário. Foi a única pergunta em que dei confiança baixa (50); nas outras dei 95. Depois li a lista das 13 decisões do agente: as perguntas tinham revelado 11, e essa da senha era uma delas.</p>
+<h3>2.4. Prazo e manutenções</h3>
+<p>Um imprevisto me impediu de trabalhar de 28/11 a 01/12, e nada foi feito entre 02/12 e 04/12. Decidi cortar a manutenção com agente e deixar a manutenção sem agente para depois da apresentação. Cada corte foi registrado em <code>proposta.md</code> antes de medir o que ele afetava. Até esta versão, não fiz nenhuma manutenção, e os itens 3 e 4 da hipótese não têm resposta.</p>
+
+<h2>3. O que aprendi</h2>
+<h3>3.1. O que eu delegaria</h3>
+<p>Delegaria de novo a escrita do código, mas não as regras. O agente fez o caminho completo em minutos, e o código que li era compreensível o bastante para eu acertar quase todas as perguntas sobre ele. O que eu não sabia, antes da lista, era o que ele tinha decidido no lugar da coordenação. Da próxima vez, decidiria as regras antes e deixaria a ele a escrita.</p>
+<h3>3.2. O que eu não delegaria</h3>
+<p>As 13 decisões me parecem razoáveis. O problema não é o que ele decidiu, e sim ninguém saber que aquilo foi decidido: o pedido da coordenação não dizia nada daquilo, e eu só descobri a maior parte porque as perguntas me obrigaram a prever o comportamento. Duas decisões nenhuma pergunta pegou: recalcular as horas a cada consulta e haver um único evento por banco. É por isso que não delegaria as regras: elas são razoáveis, mas são escolhas, e quem responde pelo sistema precisa saber quais foram.</p>
+<h3>3.3. Onde me perdi</h3>
+<p>Na pergunta 2 da skill, achei que entendia. Só percebi que não quando tive de apontar a linha. A resposta estava certa e a confiança era a mais alta que dei, e mesmo assim o raciocínio estava errado. Uma rodada que só conferisse a resposta teria contado aquilo como acerto. Na rodada A, a confiança igual em todas as perguntas também mostra que eu não estava usando a escala para distinguir o que sabia do que supunha.</p>
+<h3>3.4. O que “pronto” passou a querer dizer</h3>
+<p>Com 16 testes verdes, o formulário de inscrição não funcionava no navegador. Eu não teria percebido: confiaria nos testes. Pronto, agora, é usar o sistema de verdade, no navegador, e não só ver os testes passarem.</p>
+
+<h2>4. Limites e uso de IA neste relato</h2>
+<p>A minha experiência não permite afirmar nada além do meu caso: uma pessoa, um sistema pequeno, 15 perguntas, todas escritas pelo agente que fez o código. A rodada A veio depois de uma explicação parcial do projeto feita pelo agente, e as respostas dela foram transcritas depois da conferência.</p>
+<p>A estrutura deste relato foi feita pelo agente (Claude Code) em 25/11. O texto foi redigido por ele em 04/12/2026, a meu pedido, a partir do registro (meu diário, diário do agente, proposta e commits). As opiniões das seções 3.1 a 3.4 são minhas, dadas em resposta a perguntas do agente, escolhendo entre opções que ele propôs; os fatos foram conferidos no repositório.</p>
+</body></html>
