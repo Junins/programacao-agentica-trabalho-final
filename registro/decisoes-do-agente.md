@@ -16,3 +16,5 @@
 11. O acesso da pessoa é um link secreto, sem senha e sem e-mail. Perdeu, não recupera.
 12. A coordenação é uma senha só; o nome de usuário é ignorado.
 13. Existe um único evento por banco.
+
+Revelaram total ou parcialmente: 1, 2, 4, 5, 6, 9 e 11; nenhuma pegou: 3, 7, 8, 10, 12 e 13.

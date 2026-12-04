@@ -71,7 +71,7 @@ Previsão antes de ler: ___ · Depois de ler: ___ · Tempo real: ___
 
 | # | Minha resposta | Confiança (0–100) | Acertei? | Se errei, por quê: Python, SQL/HTTP ou regra |
 |---|---|---|---|---|
-| 1 | Sem senha deve redirecionar/negar. | 50 | Parcial | |
+| 1 | Sem senha deve redirecionar/negar. | 50 | Parcial | Regra 12 |
 | 2 | Funciona. | 95 | Sim | |
 | 3 | Não muda. | 95 | Sim | |
 | 4 | Sim, recebe certificado de 4 horas. | 95 | Sim | |
