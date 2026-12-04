@@ -33,7 +33,7 @@ por prazo. [meu: uma frase sobre por que escolhi essa]
 |---|---|---|
 | Rodada A (antes de tudo) | 6 de 6 | 75 em todas |
 | Skill `ensinar` (3 perguntas, 31 min) | 3 de 3 respostas; justificativas: 1 completa só depois de pedida, 1 errada (linha chutada), 1 aproximada | 80, 95, 78 |
-| Rodada B (depois de `ensinar`) | 5 de 6 e 1 parcial (leitura do agente; confirmar com o meu diário) | 95 em cinco; **50** na parcial |
+| Rodada B (depois de `ensinar`) | 5 certas e 1 parcial, de 6 (leitura do agente; confirmar com o meu diário) | 95 em cinco; **50** na parcial |
 
 - **Item 1:** as respostas certas vieram mesmo com o Python fraco; o único erro
   (rodada B, pergunta 1) foi uma regra do agente: a coordenação confere só a senha e
