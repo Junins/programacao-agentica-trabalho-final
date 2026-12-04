@@ -1,0 +1,115 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Acertar não é entender</title>
+<style>
+/* Medidas do modelo de artigos da SBC: A4, margens 3,5/2,5/3/3 cm, Times 12 */
+@page{size:A4;margin:3.5cm 3cm 2.5cm 3cm}
+body{font:12pt/1.15 "Times New Roman",Times,serif;text-align:justify;margin:0}
+h1{font-size:16pt;text-align:center;margin:12pt 0}
+.autor,.inst,.mail,.resumo{text-indent:0!important}span.falta{border:0;padding:0}.autor{text-align:center;font-weight:bold;margin:12pt 0 0}.inst{text-align:center;margin:12pt 0 6pt}.mail{text-align:center;font:10pt "Courier New",monospace}
+.resumo{margin:6pt .8cm;font-style:italic}.resumo b{font-style:italic}
+h2{font-size:13pt;text-align:left;margin:12pt 0 0;break-after:avoid}h3{font-size:12pt;text-align:left;margin:10pt 0 0;break-after:avoid}
+p{margin:6pt 0 0;text-indent:1.27cm}h2+p,h3+p,table+p,.sem{text-indent:0}
+blockquote{margin:6pt .8cm;text-indent:0}blockquote p{text-indent:0}
+table{border-collapse:collapse;margin:4pt auto 6pt;font-size:10pt;break-inside:avoid}td,th{border:.5pt solid #000;padding:2pt 4pt;text-align:left;vertical-align:top}
+.leg{font:bold 10pt Helvetica,Arial,sans-serif;text-align:center;text-indent:0;margin-top:8pt;break-after:avoid}
+.falta{background:#fff2a8;text-indent:0;border-left:3pt solid #c90;padding:2pt 5pt;margin-top:6pt}
+ol,ul{margin:4pt 0 0;padding-left:1cm}li{margin-top:2pt}.ref p{text-indent:-.5cm;padding-left:.5cm;text-align:left}code{font:10pt "Courier New",monospace}
+</style></head><body>
+<h1>Acertar não é entender: uma metodologia com skills para me apropriar de código escrito por um agente</h1>
+<p class="autor">[NOME COMPLETO]</p>
+<p class="inst">Ciência da Computação – Instituto Federal Sul-rio-grandense (IFSul)<br>Campus Passo Fundo – RS – Brasil</p>
+<p class="mail">[e-mail]</p>
+<p class="resumo"><b>Resumo.</b> Pedi a um agente de programação, em uma frase, que fizesse este trabalho; ele construiu em minutos um sistema de inscrição, presença e certificado. Tratei esse código como legado e testei uma metodologia para me apropriar dele: perguntas “o que acontece se...” respondidas sem executar e conferidas por execução, uma skill de agente reescrita por mim que exige justificativa também nos acertos, e um registro no git com autoria separada e hipótese anterior às medições. Acertei 6 de 6 perguntas antes da skill e 5 de 6 depois, com a sexta parcial, mas, quando a skill pediu justificativa, uma resposta certa veio com a linha do código inventada, justamente a de maior confiança. A conclusão provisória é que medir acerto superestima a apropriação; pedir o porquê, com o trecho do código, é o que separa as duas coisas.</p>
+<p class="resumo"><b>Abstract.</b> I asked a coding agent, in one sentence, to do this assignment; within minutes it built a registration, attendance and certificate system. I treated that code as legacy and tested a method to take ownership of it: “what happens if...” questions answered without running the code and checked by execution, an agent skill rewritten by me that demands a justification even for correct answers, and a git record with separate authorship and a hypothesis committed before any measurement. I got 6 of 6 questions right before using the skill and 5 of 6 after it, the sixth partially, but when the skill asked for justifications, one correct answer came with an invented line of code, precisely the one with the highest confidence. The provisional conclusion is that measuring correctness overestimates ownership; asking why, pointing to the code, is what tells them apart.</p>
+
+<h2>1. Curiosidade, pergunta e hipótese</h2>
+<p>O pedido que fiz ao agente (Claude Code, modelo claude-opus-5-5) foi “Faça o trabalho. Ele pode ser feito individualmente.”. Ele escolheu o cenário, escreveu a proposta e construiu o sistema em cerca de seis minutos, sem revisão minha. A pergunta inicial, escrita por ele, era se eu conseguiria explicar e manter um código assim. Depois, o professor orientou a turma a usar IA agêntica para se apropriar de um repositório a ponto de fazer coisa nova nele, citando como exemplo as skills do repositório voicebox [Pine 2026]. A pergunta passou a ser:</p>
+<blockquote><p><b>Pergunta.</b> Como uso IA agêntica, com skills e uma metodologia, para me apropriar de um código legado que um agente escreveu, a ponto de fazer algo novo nele?</p></blockquote>
+<p>Parto de pouco Python e bastante SQL e HTTP. A hipótese foi revista por mim em 26/11 e completada em 27/11, sempre antes de qualquer medição (commits <code>e13f6ab</code> e <code>c9ef5d4</code>; a primeira medição é de 02/12):</p>
+<ol><li>errar nas regras que o agente decidiu sem me perguntar, e não por causa da linguagem;</li>
+<li>a minha confiança acompanhar os meus acertos;</li>
+<li>na manutenção sem agente, levar mais tempo do que vou prever, porque ler Python é diferente de escrever;</li>
+<li>na manutenção com agente, a previsão errar menos;</li>
+<li>a skill que mais vai me ajudar é <code>ensinar</code>, porque ataca o meu ponto fraco, o Python; saberei que ajudou se entender onde errei na rodada A.</li></ol>
+<p>Por trás da pergunta está a ideia de Naur (1985): quem programa constrói uma teoria do programa, e ela não está toda no texto. Receber código pronto não é receber a teoria; a questão é como reconstruí-la.</p>
+
+<h2>2. Metodologia</h2>
+<h3>2.1. Desenho</h3>
+<p>É um estudo de caso único, com uma pessoa (eu), um agente e um sistema. Não comparo grupos: descrevo um processo e verifico, item a item, uma hipótese escrita antes. Para que o registro sustente o que digo, adotei quatro cuidados, todos verificáveis no repositório:</p>
+<ol><li><b>Hipótese antes da medição.</b> Cada versão da hipótese e cada ajuste de plano ficam em <code>proposta.md</code>, com data, motivo e assinatura, e a versão anterior não é apagada.</li>
+<li><b>Autoria separada.</b> Os commits do agente saem com autor “Claude Code (agente)”; os meus, com o meu usuário. Quando o agente registra algo meu, a mensagem diz “a pedido”. O <code>git blame</code> separa as linhas.</li>
+<li><b>Resposta antes da conferência.</b> Em cada rodada, a resposta e a confiança (0 a 100) são escritas sem executar o programa; só depois um script executa a situação. Na rodada da skill, o próprio script de conferência foi commitado antes da primeira pergunta (<code>06b2b5b</code>).</li>
+<li><b>Gabarito independente das perguntas.</b> O agente listou, em 25/11, as 13 decisões que tomou sem que o pedido as dissesse (<code>registro/decisoes-do-agente.md</code>). Só li a lista depois das rodadas, e ela serve para medir quanto das decisões as perguntas revelaram.</li></ol>
+
+<h3>2.2. O código legado</h3>
+<p>O sistema atende a um pedido fictício de uma coordenação de curso: “inscrição, presença e certificado num lugar só”, com certificado “só pra quem veio mesmo”. É Python 3.13 só com a biblioteca padrão (<code>http.server</code>, <code>sqlite3</code>, <code>unittest</code>), com 483 linhas em quatro módulos (banco, regras, servidor e páginas) e 19 testes, que passam. Foi construído pelo agente em 25/11, com previsão antes e resultado depois de cada etapa no diário dele.</p>
+
+<h3>2.3. Instrumentos</h3>
+<p><b>Rodadas A e B.</b> Seis perguntas cada, escritas pelo agente depois do código, diferentes entre si: três sobre o caminho principal e três sobre decisões. Respondo sem executar, com confiança; <code>experimento/conferir.py</code> executa as situações. Para cada erro, anoto a causa: Python, SQL/HTTP ou regra.</p>
+<p><b>Skills.</b> O agente rascunhou cinco skills no formato do voicebox (<code>.agents/skills/</code>: frontmatter com nome e descrição, uma “fase 0” de levantamento, passos e tabela de lições): <code>mapear</code>, <code>explicar-fluxo</code>, <code>ensinar</code>, <code>decisoes-implicitas</code> e <code>preparar-mudanca</code>. Por prazo, reescrevi e usei só <code>ensinar</code>. A minha versão (<code>c9c953d</code>) mudou três coisas no rascunho: não repetir o que a rodada A cobriu; <b>pedir justificativa e o trecho do código também quando acerto</b>; e limitar a 5 perguntas ou 30 minutos, registrando tempo e “o que aprendi que não sabia”.</p>
+<p><b>Diários.</b> O do agente registra o que ele fez e o que eu pedi; o meu, respostas, confianças, causas e tempos.</p>
+
+<h3>2.4. Procedimento</h3>
+<p class="leg">Tabela 1. Cronologia (horário dos commits)</p>
+<table><tr><th>Data</th><th>Etapa</th><th>Registro</th></tr>
+<tr><td>25/11</td><td>agente: proposta, sistema, testes, mutação, perguntas, manutenções e lista de decisões</td><td><code>093d28b</code> a <code>b845699</code></td></tr>
+<tr><td>26/11</td><td>explicação parcial do projeto (estrutura e camadas, não as regras); hipótese revista e assinada</td><td><code>d3d269a</code>, <code>e13f6ab</code></td></tr>
+<tr><td>26–27/11</td><td>orientação do professor; skills rascunhadas; item 5 da hipótese</td><td><code>3199a13</code>, <code>c9ef5d4</code></td></tr>
+<tr><td>02/12</td><td>rodada A (30 min de leitura); conferência às 01:37; transcrição</td><td><code>9db6407</code></td></tr>
+<tr><td>02/12</td><td>skill <code>ensinar</code> reescrita e usada, 02:10 a 02:41</td><td><code>c9c953d</code>, <code>e359576</code></td></tr>
+<tr><td>04/12</td><td>rodada B (respostas commitadas antes da conferência); leitura das decisões</td><td><code>33dbc24</code>, <code>9258964</code></td></tr>
+<tr><td>até 07/12</td><td><code>preparar-mudanca</code> e manutenção sem agente</td><td>—</td></tr></table>
+
+<h3>2.5. Desvios do plano</h3>
+<p>O plano mudou três vezes, sempre registrado antes de medir o que a mudança afetava. Os desvios que importam para ler os resultados estão na Tabela 2.</p>
+<p class="leg">Tabela 2. Planejado e executado</p>
+<table><tr><th>Planejado</th><th>Executado</th><th>Efeito</th></tr>
+<tr><td>Rodada A como leitura a frio</td><td>veio depois da explicação parcial de 26/11</td><td>não mede leitura a frio</td></tr>
+<tr><td>Respostas da rodada A no diário, antes da conferência</td><td>escritas em outro arquivo antes; transcritas para o diário depois da conferência (01:37; diário salvo às 01:39, commit às 01:54)</td><td>a ordem depende do meu relato; evidência fraca</td></tr>
+<tr><td>Rodada B depois das manutenções</td><td>depois da skill, antes da manutenção</td><td>B mede o efeito da skill, não o da manutenção</td></tr>
+<tr><td>Cinco skills reescritas e usadas</td><td>só <code>ensinar</code>; 3 de 5 perguntas no limite de tempo</td><td>não compara skills entre si</td></tr>
+<tr><td>Duas manutenções</td><td>manutenção com agente cortada (01/12)</td><td>item 4 da hipótese sem resposta</td></tr></table>
+
+<h2>3. Resultados</h2>
+<h3>3.1. O que o agente entregou</h3>
+<p>Em 25/11, entre o primeiro commit (16:45) e a correção (16:51), o agente construiu o sistema e o verificou. Com 16 de 16 testes verdes, o formulário de inscrição era recusado no Chrome (commit <code>3f10dba</code>): uma proteção mandava o navegador não revelar a origem (<code>no-referrer</code>) e outra recusava pedidos de origem diferente; com essa política o navegador envia <code>Origin: null</code> [WHATWG 2026], e os testes, que não enviavam origem, não viam. Depois ele estragou o código de propósito (teste de mutação [DeMillo et al. 1978]): os testes perceberam 11 de 16 defeitos e, com três testes novos, 14. Já aqui aparece o tema do artigo: testes verdes também eram acerto sem entendimento.</p>
+
+<h3>3.2. Rodadas A e B</h3>
+<p class="leg">Tabela 3. Acertos e confiança</p>
+<table><tr><th>Rodada</th><th>Quando</th><th>Acertos</th><th>Confiança</th><th>Erros e causa</th></tr>
+<tr><td>A</td><td>antes da skill</td><td>6 de 6</td><td>75 em todas</td><td>nenhum</td></tr>
+<tr><td>B</td><td>depois da skill</td><td>5 certas, 1 parcial</td><td>95 em cinco; 50 na parcial</td><td>pergunta 1: regra (decisão 12)</td></tr></table>
+<p>Na rodada A, acertei tudo com a mesma confiança, o que impede ver se ela acompanha os acertos. Anotei como surpresa: “eu ter compreendido essa parte do projeto sem as regras terem sido explicadas”. Na B, a única resposta incompleta foi sobre o acesso da coordenação: respondi que pedido sem senha é redirecionado ou negado (é negado: <i>status</i> 401), mas não respondi o que acontece com senha certa e usuário inventado (entra: <i>status</i> 200, porque o sistema ignora o usuário). Foi também a única em que dei confiança baixa.</p>
+
+<h3>3.3. A skill <code>ensinar</code></h3>
+<p>Em 31 minutos foram feitas 3 das 5 perguntas, todas sobre construções de Python fora do que as rodadas cobrem. Acertei as três respostas. As justificativas contam outra história (Tabela 4).</p>
+<p class="leg">Tabela 4. Respostas e justificativas na skill</p>
+<table><tr><th>#</th><th>Situação</th><th>Resposta</th><th>Conf.</th><th>Justificativa</th></tr>
+<tr><td>1</td><td>nome “␣␣Ana␣␣␣Maria␣␣”</td><td>certa</td><td>80</td><td>incompleta (só as pontas); completa depois que a skill pediu</td></tr>
+<tr><td>2</td><td>mesma atividade duas vezes, 1 vaga</td><td>certa</td><td>95</td><td>errada: “processamento sequencial”; citei <code>list(dict.fromkeys(...))</code>, linha que não existe, e depois disse que a chutei. O mecanismo é <code>ids = set(ids)</code></td></tr>
+<tr><td>3</td><td>vagas “2.5”</td><td>certa</td><td>78</td><td>mecanismo certo (<code>int</code> lança <code>ValueError</code>), linha aproximada</td></tr></table>
+<p>A pergunta 2 é o achado central: a resposta certa veio de um raciocínio errado, e foi a de maior confiança. Uma rodada que só confere a resposta, como A e B, contaria um acerto. O que aprendi de novo na skill foi o papel de <code>set</code> em <code>inscrever</code>.</p>
+
+<h3>3.4. Quanto das decisões do agente as perguntas revelaram</h3>
+<p>Das 13 decisões listadas pelo agente, as rodadas e a skill tocaram 11, total ou parcialmente. Ficaram de fora a de recalcular as horas a cada consulta em vez de guardá-las (10) e a de haver um único evento por banco (13); da decisão 8, “encerrar não tem volta” não foi testado. Nenhuma pergunta foi escrita por mim: a cobertura depende de quem perguntou.</p>
+
+<h3>3.5. A hipótese, item a item</h3>
+<p><b>(1) Errar nas regras, não na linguagem:</b> em parte. Nas rodadas o único erro foi de regra (decisão 12), mas foram 12 perguntas e só um erro, parcial. A skill mostrou que a linguagem pesa onde as rodadas não olham: no porquê. <b>(2) Confiança acompanhar acertos:</b> não dá para afirmar. Na A ela foi constante; na B a confiança baixa caiu na resposta fraca; na skill, a maior confiança foi a da justificativa errada. Ela acompanhou o resultado, não o entendimento. <b>(3) Manutenção sem agente:</b> sem resposta nesta versão. <b>(4) Manutenção com agente:</b> sem resposta; a manutenção foi cortada. <b>(5) <code>ensinar</code> ser a que mais ajuda:</b> não posso comparar, porque usei só ela; o critério que escrevi (entender onde errei na rodada A) não se aplica, porque não errei na A. Ainda assim, foi o único instrumento que expôs um entendimento errado por trás de um acerto.</p>
+<p class="falta">Manutenção sem agente (até 07/12): previsão antes e depois de ler o pedido, tempo real dividido, uso de <code>preparar-mudanca</code>, onde travei. Atualizar o item 3.</p>
+
+<h2>4. O que a metodologia ensina</h2>
+<p>A pergunta era como usar IA para me apropriar de um código legado. O registro sugere três coisas. Primeiro, <b>conferir executando</b>, e não lendo: todas as conferências foram feitas por scripts, e nenhuma resposta foi aceita pela explicação do agente. Segundo, <b>pedir o porquê com o trecho do código mesmo nos acertos</b>: foi a mudança que fiz na skill, e sem ela o acerto da pergunta 2 teria contado como entendimento. Terceiro, <b>um gabarito de decisões implícitas escrito por quem fez o código</b>, lido só depois, mostra o que as perguntas deixaram de fora; aqui, duas decisões.</p>
+<p>As skills do voicebox que vi ensinam o agente a fazer tarefas no projeto (acrescentar um motor de voz, preparar uma versão); entre elas não há uma que ensine a pessoa, embora eu não tenha lido o repositório inteiro. A skill <code>ensinar</code> vai nessa direção, e o formato serve: a “fase 0” obrigou a decidir o escopo antes, e a tabela de lições é o lugar de guardar o que deu errado. Mas, quando as perguntas da skill são escritas pelo mesmo agente que escreveu o código, ela tende a perguntar o que ele sabe bem resolvido; a justificativa obrigatória compensa isso em parte, porque o erro sai da minha boca, não da pergunta.</p>
+
+<h2>5. Ameaças à validade</h2>
+<p><b>Internas.</b> O mesmo agente escreveu o código, as perguntas, as conferências, as skills e a lista de decisões. A rodada A veio depois de uma explicação parcial, e a ordem entre resposta e conferência depende do meu relato. Na skill, eu podia consultar o código, o que torna a justificativa errada mais significativa, e não menos. <b>De construto.</b> Acerto em seis perguntas não calibradas não mede apropriação; a confiança constante na rodada A mostra que a escala não foi usada como medida fina. <b>Externas.</b> Uma pessoa, um sistema de 483 linhas, poucas horas, em um prazo comprimido por um imprevisto; o resultado vale para mim. <b>De conclusão.</b> São 15 perguntas no total; nenhum número aqui sustenta uma generalização, só a descrição do caso.</p>
+
+<h2>6. Como usei IA neste artigo</h2>
+<p>Este texto foi redigido pelo Claude Code em 04/12/2026, a meu pedido, a partir do registro: meu diário, diário do agente, proposta e histórico do git; os números foram conferidos no repositório. A pergunta, a hipótese (itens 1 a 5), as respostas, as confianças, a reescrita da skill e a avaliação de acertos são meus; o sistema, as perguntas, as conferências, os rascunhos das skills e a lista de decisões são do agente. Registrei no diário um gasto de R$ 110,00 até 02/12; o teto definido era uma mensalidade da assinatura Claude Pro.</p>
+<p class="falta">O que eu revisei, cortei ou reescrevi neste texto; se li as referências.</p>
+
+<h2>Referências</h2><div class="ref">
+<p>DeMillo, R. A., Lipton, R. J. and Sayward, F. G. (1978). Hints on test data selection: help for the practicing programmer. <i>Computer</i>, 11(4):34–41.</p>
+<p>Naur, P. (1985). Programming as theory building. <i>Microprocessing and Microprogramming</i>, 15(5):253–261.</p>
+<p>Pine, J. (2026). voicebox. Repositório de código. https://github.com/jamiepine/voicebox. Acesso em: 26 nov. 2026.</p>
+<p>WHATWG (2026). Fetch Standard. https://fetch.spec.whatwg.org/.</p></div>
+</body></html>
